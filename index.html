@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>HYROX Timer</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#101214">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+
+<!-- =========================
+SETUP SCREEN
+========================= -->
+
+
+<section id="setupScreen" class="screen">
+
+
+<h1>
+HYROX TIMER
+</h1>
+
+
+
+<div class="card">
+
+
+<h2>
+Workout Mode
+</h2>
+
+
+<select id="modeSelector"
+onchange="changeMode()">
+
+
+<option value="doubles">
+HYROX Doubles
+</option>
+
+
+<option value="emom">
+EMOM
+</option>
+
+
+<option value="amrap">
+AMRAP
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- =========================
+DOUBLES SETUP
+========================= -->
+
+
+<div id="doublesSetup" class="card">
+
+
+<h2>
+HYROX Doubles
+</h2>
+
+
+
+<label>
+Workout Duration (minutes)
+</label>
+
+
+<input id="doubleDuration"
+type="number"
+value="30">
+
+
+
+
+
+<label>
+Running Interval (minutes)
+</label>
+
+
+<input id="runInterval"
+type="number"
+value="2">
+
+
+
+
+
+<label>
+Rounds Per Station
+</label>
+
+
+<input id="stationRounds"
+type="number"
+value="3">
+
+
+
+
+
+<h3>
+Stations
+</h3>
+
+
+<input id="doubleInput"
+placeholder="Add station">
+
+
+<button onclick="addDoubleWorkout()">
+
++ Add Station
+
+</button>
+
+
+<div id="doubleList"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+EMOM SETUP
+========================= -->
+
+
+<div id="emomSetup"
+class="card hidden">
+
+
+<h2>
+EMOM
+</h2>
+
+
+
+<label>
+Rounds
+</label>
+
+
+<input id="emomRounds"
+type="number"
+value="10">
+
+
+
+
+
+<label>
+Minutes Per Interval
+</label>
+
+
+<input id="emomInterval"
+type="number"
+value="2">
+
+
+
+
+
+<h3>
+EMOM Workouts
+</h3>
+
+
+<input id="emomInput"
+placeholder="Add workout">
+
+
+<button onclick="addEmomWorkout()">
+
++ Add Workout
+
+</button>
+
+
+<div id="emomList"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+AMRAP SETUP
+========================= -->
+
+
+<div id="amrapSetup"
+class="card hidden">
+
+
+<h2>
+AMRAP
+</h2>
+
+
+
+<label>
+Duration (minutes)
+</label>
+
+
+<input id="amrapDuration"
+type="number"
+value="20">
+
+
+
+
+
+<h3>
+AMRAP Workouts
+</h3>
+
+
+<input id="amrapInput"
+placeholder="Add workout">
+
+
+<button onclick="addAmrapWorkout()">
+
++ Add Workout
+
+</button>
+
+
+<div id="amrapList"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<button class="start"
+onclick="startWorkout()">
+
+START WORKOUT
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- =========================
+WORKOUT SCREEN
+========================= -->
+
+
+<section id="workoutScreen"
+class="screen hidden">
+
+
+
+<h1 id="modeTitle">
+
+HYROX TIMER
+
+</h1>
+
+
+
+
+
+
+<div class="card timerCard">
+
+
+<div id="mainTimer"
+class="mainTimer">
+
+00:00
+
+</div>
+
+
+
+
+
+<div id="switchArea">
+
+
+<div class="switchLabel">
+
+SWITCH IN
+
+</div>
+
+
+<div id="switchTimer"
+class="switchTimer">
+
+00:00
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- DOUBLES DISPLAY -->
+
+
+<div id="doubleDisplay">
+
+
+
+<div class="card">
+
+
+<h2>
+CURRENT STATION
+</h2>
+
+
+<div id="currentStation"
+class="largeText">
+
+-
+
+</div>
+
+
+<div id="roundDisplay"
+class="round">
+
+-
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="partners">
+
+
+
+<div class="card">
+
+
+<h3>
+PARTNER 1
+</h3>
+
+
+<div id="partner1"
+class="largeText">
+
+RUNNING
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+PARTNER 2
+</h3>
+
+
+<div id="partner2"
+class="largeText">
+
+WORKOUT
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- SINGLE DISPLAY EMOM / AMRAP -->
+
+
+<div id="singleDisplay"
+class="card hidden">
+
+
+<h2>
+CURRENT WORKOUT
+</h2>
+
+
+<div id="currentWorkout"
+class="largeText">
+
+-
+
+</div>
+
+
+
+
+<h3>
+NEXT
+</h3>
+
+
+<div id="nextWorkout"
+class="next">
+
+-
+
+</div>
+
+
+
+
+<div id="roundInfo"
+class="round">
+
+-
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+SESSION PROGRESS
+</h3>
+
+
+<div class="progress">
+
+<div id="sessionProgress"
+class="bar">
+
+</div>
+
+</div>
+
+
+
+<h3 id="intervalTitle">
+
+INTERVAL PROGRESS
+
+</h3>
+
+
+<div class="progress">
+
+<div id="intervalProgress"
+class="bar">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="controls">
+
+
+<button onclick="pauseWorkout()">
+
+PAUSE
+
+</button>
+
+
+<button onclick="resetWorkout()">
+
+RESET
+
+</button>
+
+
+
+<button onclick="fullscreenMode()">
+
+FULLSCREEN
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+</div>
+
+
+
+
+<script src="app.js"></script>
+
+
+
+<script>
+
+
+if("serviceWorker" in navigator){
+
+navigator.serviceWorker.register(
+"service-worker.js"
+);
+
+}
+
+</script>
+
+
+</body>
+
+</html>

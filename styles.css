@@ -1,0 +1,589 @@
+:root {
+
+    --bg: #101214;
+    --card: #1b1f22;
+    --card2: #252b30;
+
+    --text: #ffffff;
+    --muted: #9da5ac;
+
+    --green: #4caf50;
+    --yellow: #f4c542;
+    --red: #ef5350;
+
+}
+
+
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+
+body {
+
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+}
+
+
+
+.app {
+
+    min-height: 100vh;
+
+    padding: 20px;
+
+}
+
+
+
+.screen {
+
+    max-width: 1300px;
+
+    margin: auto;
+
+}
+
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+
+
+
+h1 {
+
+    text-align: center;
+
+    font-size:
+        clamp(32px, 5vw, 55px);
+
+    font-weight: 900;
+
+}
+
+
+
+h2 {
+
+    font-weight: 900;
+
+}
+
+
+
+.card {
+
+    background: var(--card);
+
+    border-radius: 24px;
+
+    padding: 22px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+
+        0 12px 30px rgba(0, 0, 0, .35);
+
+}
+
+
+
+
+
+
+label {
+
+    display: block;
+
+    color: var(--muted);
+
+    margin-top: 15px;
+
+    font-weight: 700;
+
+}
+
+
+
+
+
+input,
+select,
+button {
+
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 8px;
+
+    border-radius: 15px;
+
+    border: none;
+
+    font-size: 18px;
+
+
+}
+
+
+
+input,
+select {
+
+
+    background: var(--card2);
+
+    color: white;
+
+
+}
+
+
+
+button {
+
+    background: #343a40;
+
+    color: white;
+
+    font-weight: 900;
+
+
+}
+
+
+
+button.start {
+
+    background: var(--green);
+
+    color: black;
+
+    margin-top: 25px;
+
+}
+
+
+
+
+
+
+
+/*
+TIMER
+*/
+
+
+.timerCard {
+
+    text-align: center;
+
+}
+
+
+
+.mainTimer {
+
+
+    font-size:
+
+        clamp(90px, 18vw, 180px);
+
+
+    font-weight: 900;
+
+    line-height: 1;
+
+
+}
+
+
+
+.switchLabel {
+
+
+    font-size: 32px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+
+}
+
+
+
+.switchTimer {
+
+
+    font-size:
+
+        clamp(55px, 10vw, 90px);
+
+
+    color: var(--yellow);
+
+    font-weight: 900;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*
+WORKOUT TEXT
+*/
+
+
+.largeText {
+
+
+    font-size:
+
+        clamp(35px, 7vw, 75px);
+
+
+    font-weight: 900;
+
+    text-align: center;
+
+
+}
+
+
+
+.next {
+
+
+    font-size: 35px;
+
+    font-weight: 800;
+
+    text-align: center;
+
+
+}
+
+
+
+.round {
+
+
+    text-align: center;
+
+    font-size: 28px;
+
+    font-weight: 900;
+
+    color: var(--yellow);
+
+}
+
+
+
+
+
+
+
+
+
+/*
+PARTNERS
+*/
+
+
+.partners {
+
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+
+}
+
+
+
+.partners h3 {
+
+
+    text-align: center;
+
+    font-size: 30px;
+
+
+}
+
+
+
+
+
+
+
+
+/*
+WORKOUT LIST
+*/
+
+
+.exerciseItem {
+
+
+    background: var(--card2);
+
+
+    padding: 14px;
+
+
+    border-radius: 14px;
+
+
+    margin-top: 10px;
+
+
+    font-size: 20px;
+
+
+    font-weight: 800;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*
+PROGRESS
+*/
+
+
+.progress {
+
+
+    width: 100%;
+
+
+    height: 22px;
+
+
+    background: #333;
+
+
+    border-radius: 20px;
+
+
+    overflow: hidden;
+
+
+}
+
+
+
+.bar {
+
+
+    width: 0%;
+
+
+    height: 100%;
+
+
+    background: var(--green);
+
+
+    transition: .3s;
+
+
+}
+
+
+
+
+
+
+
+
+.controls {
+
+
+    display: grid;
+
+
+    grid-template-columns: repeat(3, 1fr);
+
+
+    gap: 15px;
+
+
+}
+
+
+
+
+
+
+
+
+
+/*
+DESKTOP / TV
+*/
+
+
+@media(min-width:1000px) {
+
+
+    .largeText {
+
+        font-size: 70px;
+
+    }
+
+
+    .partners .card {
+
+
+        min-height: 260px;
+
+
+        display: flex;
+
+
+        flex-direction: column;
+
+
+        justify-content: center;
+
+
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+/*
+MOBILE
+*/
+
+
+@media(max-width:700px) {
+
+
+    .app {
+
+        padding: 12px;
+
+    }
+
+
+    .partners {
+
+
+        grid-template-columns: 1fr;
+
+
+    }
+
+
+
+    .controls {
+
+
+        grid-template-columns: 1fr;
+
+
+    }
+
+
+
+    .switchLabel {
+
+        font-size: 24px;
+
+    }
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+/*
+LANDSCAPE TABLET / TV
+*/
+
+
+@media (orientation:landscape) and (min-width:900px) {
+
+
+    .mainTimer {
+
+
+        font-size: 160px;
+
+
+    }
+
+
+    .largeText {
+
+
+        font-size: 65px;
+
+
+    }
+
+
+}
