@@ -252,8 +252,29 @@
             margin-top: 12px;
             max-height: 180px;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch; /* smooth scrolling for iOS */
             padding-left: 16px;
             list-style: none; /* Hide default bullets, we'll manually number or let it be clean */
+            padding-right: 10px;
+        }
+
+        /* Force scrollbar to display on mobile webkit browsers */
+        .upcoming-list::-webkit-scrollbar {
+            width: 8px;
+            display: block !important;
+            -webkit-appearance: none;
+        }
+        
+        .upcoming-list::-webkit-scrollbar-track {
+            background: var(--bg-color);
+            border-radius: 4px;
+            display: block !important;
+        }
+        
+        .upcoming-list::-webkit-scrollbar-thumb {
+            background: var(--text-muted);
+            border-radius: 4px;
+            display: block !important;
         }
 
         .upcoming-list li {
